@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Gestão de Estoque - SAEP{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="mb-0">Gestão de Estoque</h4>
+      <small class="text-muted">Registrar entradas e saídas rapidamente</small>
+    </div>
+    <div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Voltar</a>
+    </div>
+  </div>
+
+  {% if low_products %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <strong>Produtos abaixo do mínimo:</strong>
+        <ul class="mb-0 mt-2">
+          {% for p in low_products %}
+            <li>{{ p.name }} - <span class="text-muted">Qtd: {{ p.quantity }} / Mín: {{ p.min_stock }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post" class="row g-2 align-items-center">
+        <div class="col-md-5">
+          <select name="product_id" class="form-select form-select-sm" required>
+            <option value="">-- Selecionar produto --</option>
+            {% for p in products %}
+              <option value="{{ p.id }}">{{ p.name }} (Qtd: {{ p.quantity }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select name="type" class="form-select form-select-sm">
+            <option value="entrada">Entrada</option>
+            <option value="saida">Saída</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input name="quantity" class="form-control form-control-sm" placeholder="Quantidade" required>
+        </div>
+        <div class="col-md-2">
+          <input name="note" class="form-control form-control-sm" placeholder="Observação (opcional)">
+        </div>
+        <div class="col-md-1 d-grid">
+          <button class="btn btn-primary btn-sm">Registrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <h5 class="mt-4">Histórico de Movimentações</h5>
+  <div class="card mt-2">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead class="table-light"><tr><th>Data</th><th>Produto</th><th>Usuário</th><th>Tipo</th><th>Qtd</th><th>Nota</th></tr></thead>
+          <tbody>
+            {% for m in movements %}
+            <tr>
+              <td>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>{{ m.product.name }}</td>
+              <td>{{ m.user.full_name }}</td>
+              <td>{{ m.type }}</td>
+              <td>{{ m.change }}</td>
+              <td>{{ m.note }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

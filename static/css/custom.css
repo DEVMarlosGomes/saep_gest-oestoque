@@ -1,0 +1,35 @@
+:root{
+  --brand:#0d6efd;
+  --muted:#6c757d;
+  --surface:#ffffff;
+}
+/* Layout */
+body{background:#f4f6f9;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+.brand-mark{font-weight:700;color:var(--brand)}
+#appLayout{min-height:calc(100vh - 56px)}
+aside#sidebar{width:220px;min-height:calc(100vh - 56px);transition:width .2s}
+aside#sidebar.collapsed{width:0;overflow:hidden}
+.sidebar-inner{padding-top:1rem}
+.nav-link{color:var(--muted)}
+.nav-link.active,.nav-link:hover{color:var(--brand)}
+main{background:transparent}
+
+/* Cards and tables */
+.card{border:0;border-radius:.6rem;box-shadow:0 6px 18px rgba(35,45,60,0.04)}
+.table th{font-weight:600}
+.table tbody tr:hover{background:rgba(13,110,253,0.03)}
+
+/* Auth page */
+.auth-bg{display:flex;align-items:center;justify-content:center;height:100vh;background:linear-gradient(180deg,#eef4ff 0%, #f4f6f9 100%)}
+.auth-container{width:420px}
+.auth-card{border-radius:.6rem;padding:2rem;background:var(--surface);box-shadow:0 10px 30px rgba(20,30,70,0.06)}
+
+/* Buttons */
+.btn-primary{background:var(--brand);border-color:var(--brand)}
+
+/* small utilities */
+.low-badge{background:#fff3cd;color:#856404;border:1px solid #ffeeba;padding:.2rem .5rem;border-radius:.35rem;font-weight:600}
+
+@media (max-width: 991px){
+  aside#sidebar{position:fixed;z-index:1040;height:100%;left:0;top:56px}
+}
